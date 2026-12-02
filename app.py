@@ -1583,7 +1583,7 @@ elif page == "💊 化療藥品調撥領用":
   st.divider()
 
   selected_chemo_items = []
-  cols = st.columns(2)  # 英文名稱較長，改為 2 欄顯示避免文字擠壓
+  cols = st.columns(2)
 
   for i, (loc, code, cn_name, generic_name, en_name, spec) in enumerate(
       chemo_transfer_items
@@ -1597,10 +1597,14 @@ elif page == "💊 化療藥品調撥領用":
             "料號": code,
             "英文名稱": en_name,
             "規格": spec,
-            "中文名稱": cn_name,  # 供下方組字使用，表格顯示時會過濾掉
+            "中文名稱": cn_name,
         })
 
   st.markdown("---")
+  st.info(
+      "📌 **操作步驟流程說明：**\n\n"
+      "庫存類表單 ➔ 調撥領用申請 ➔ 中分類西藥 ➔ 發料庫441 ➔ 請領庫541 ➔ 分機4035 ➔ 新增"
+  )
   st.subheader("📋 已勾選藥品清單")
 
   if selected_chemo_items:
