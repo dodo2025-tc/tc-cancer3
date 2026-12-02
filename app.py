@@ -811,7 +811,7 @@ chemo_transfer_items = [
         "CFYTO01",
         "癌妥滅靜脈注射液",
         "Etoposide",
-        "Fitoid for IV Injection",
+        "Fytoid for IV Injection",
         "100mg/5cc/vial",
     ),
     (
@@ -827,7 +827,7 @@ chemo_transfer_items = [
         "CNOLB01",
         "活克癌注射液",
         "Docetaxel",
-        "Noltaxol Injection",
+        "Nolbaxol Injection",
         "20mg/1ml, 1ml/vial",
     ),
     (
