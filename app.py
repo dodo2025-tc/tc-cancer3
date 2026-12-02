@@ -18,14 +18,13 @@ st.set_page_config(
     page_title="化療藥物作業流程與物資請領系統", layout="centered", page_icon="🏥"
 )
 
-# --- CSS 樣式優化 (包含將說明文字改為黑體加粗的樣式) ---
+# --- CSS 樣式優化 ---
 st.markdown(
     """
     <style>
     .stProgress > div > div > div > div {
         background-color: #4CAF50;
     }
-    /* 讓指定的說明文字加黑、加粗、不使用灰色 */
     .custom-bold-caption {
         font-weight: bold;
         color: #000000;
@@ -51,6 +50,7 @@ with st.sidebar:
           "⚡ 週六單人流程核心",
           "📋 SOP 作業流程查檢",
           "📦 醫療物資請領清單",
+          "💊 化療藥品調撥領用",
           "📑 多團隊照會清單",
       ],
   )
@@ -62,6 +62,117 @@ with st.sidebar:
         "請選擇您的操作角色：", ["💊 調配藥師", "👨‍⚕️ 審核藥師"], index=0
     )
     st.info("切換角色後，下方的待辦進度將會重新計算。")
+
+# ==========================================
+# 新增單元資料庫：化療藥品調撥領用清單 (共 101 筆)
+# 格式：("儲位", "料號", "中文名稱", "學名")
+# ==========================================
+chemo_transfer_items = [
+    # --- 第一張圖 ---
+    ("I203", "CBETA01", "倍達邁松注射液", "Betamethasone Sodium Phos"),
+    ("I205", "CFAMO03", "富莫定注射液", "Famotidine"),
+    ("I305", "CMEDA01", "命得生注射劑", "Methylprednisolone"),
+    ("I405", "CPANZ01", "瘍康凍晶注射劑", "Pantoprazole Sodium Sesquihydrate"),
+    ("K405", "CMAGN", "硫酸鎂注射液", "Magnesium Sulfate"),
+    ("W025", "CCOVO01", "克廢癌注射液", "Leucovorin Calcium"),
+    ("WX02", "COPDI01", "保疾伏", "Nivolumab"),
+    ("WX03", "CPEXE01", "派癌休注射劑", "Pemetrexed Disodium Heptahydrate"),
+    ("WX04", "COPDI04", "保疾伏", "Nivolumab"),
+    ("WX05", "CERBI02", "爾必得舒注射液", "Cetuximab,Chimeric Antibo"),
+    ("WX06", "CDACA01", "達卡巴仁注射劑", "Dacarbazine"),
+    ("WX07", "CMITO04", "Mitoxantrone Injection USP", "Mitoxantrone HCL"),
+    ("WX08", "CGAZY01", "癌即瓦注射劑", "Obinutuzumab"),
+    ("WX09", "CLIPO04", "力得微脂體注射劑", "Doxorubician Hydrochloride"),
+    ("WX10", "CTECV01", "特飛立注射劑", "Teclistamab"),
+    ("WX13", "CHERC01", "賀癌平凍晶注射劑", "Trastuzumab"),
+    ("WX14", "CVINB01", "敏伯斯登注射液", "VINBLASTINE SULFATE INJECTION"),
+    ("WX15", "CVINC01", "文克斯汀注射液", "Vincristine sulphate"),
+    ("WX16", "CNAVE01", "溫諾平注射液", "Vinorelbine"),
+    ("WX17", "CONIV01", "安能得微脂體注射劑", "Irinotecan Hydrochloride"),
+    ("WX18", "CADCE01", "雅詩力凍晶注射劑", "Brentuximab"),
+    ("WX19", "CPERJ01", "賀疾妥注射液", "Pertuzumab"),
+    ("WX20", "CAVAS01", "癌思停注射液", "Bevacizumab"),
+    ("WX21", "CBLEO01", "撲類惡注射劑", "Bleomycin HCl"),
+    ("WX22", "CONCO02", "Oncoginase", "L-asparaginase"),
+    ("WX23", "CCYRA01", "欣銳擇注射劑", "Ramucirumab"),
+    ("WX24", "CPEXE02", "派癌休注射劑", "Pemetrexed Disodium Heptahydrate"),
+    ("WX25", "CEPKI01", "艾可來注射劑", "Epcoritamab"),
+    ("WX26", "CDARZ01", "兆科注射劑", "Daratumumab"),
+    ("WX27", "CEPIC01", "益彼欣注射液", "Epirubicin HCl"),
+    ("WX28", "CKEYT02", "吉舒達凍晶注射劑", "Pembrolizumab"),
+    ("WX29", "CYOND", "友待凍晶注射劑", "Trabectedin"),
+    ("WX30", "CPHES02", "賀雙妥皮下注射劑", "Pertuzumab, Trastuzumab"),
+    ("WX31", "CBLINC", "百利妥注射劑", "Blinatumomab"),
+    ("WX32", "CRIXA02", "洛希隆注射劑", "Rituximab"),
+    ("WX33", "CRIXA01", "洛希隆注射劑", "Rituximab"),
+    ("WX34", "COGIV01", "癌吉清凍晶注射劑", "Trastuzumab"),
+    # --- 第二張圖 ---
+    ("WX35", "CTROD01", "拓達維注射劑", "Sacituzumab Govitecan"),
+    ("WX36", "CRYBR01", "肺倍恩注射劑", "Amivantamab"),
+    ("WX37", "CPOLI02", "保癌寧凍晶注射劑", "Polatuzumab vedotin"),
+    ("WX38", "CGEMC01", "健仕平注射劑", "Gemcitabine Hydrochloride"),
+    ("WX38", "CGEMM03", "健仕注射液", "Gemcitabine Hydrochloride"),
+    ("WX39", "CPADC", "備思復凍晶注射劑", "Enfortumab vedotin"),
+    ("WX40", "CSARC01", "多髓易濃縮輸注液", "Isatuximab"),
+    ("WX41", "CIMJU01", "抑佳妥注射劑", "Tremelimumab"),
+    ("WX42", "CVYLO01", "威絡益凍晶注射劑", "Zolbetuximab"),
+    ("WX43", "CVEGZ01", "衛癌瑪注射液", "Bevacizumab"),
+    ("WX45", "CTEVI01", "汰瘤安注射劑", "Tislelizumab"),
+    ("WX46", "CEPKI02", "艾可來注射劑", "Epcoritamab"),
+    ("WX49", "CPHES01", "賀雙妥皮下注射劑", "Pertuzumab, Trastuzumab"),
+    ("WX50", "CBESP01", "沛斯博凍晶注射劑", "Inotuzumab Ozogamicin"),
+    ("WX51", "CMINJ01", "明諾凱凍晶乾燥注射劑", "Tafasitamab"),
+    ("WX52", "CLEUS01", "祿得停注射劑", "Cladribine"),
+    ("WX53", "CGEMM02", "健仕注射液", "Gemcitabine Hydrochloride"),
+    ("WX80", "CENHE01", "優赫得凍晶注射劑", "Trastuzumab Deruxtecan"),
+    ("WX81", "CBAVE01", "百穩益注射劑", "Avelumab"),
+    ("WX82", "CKADC04", "賀癌寧凍晶注射劑", "Trastuzumab Emtansine"),
+    ("WX83", "CFOLO01", "服瘤停注射劑", "Pralatrexate"),
+    ("WX84", "CIMFI01", "抑癌寧注射劑", "Durvalumab"),
+    ("WX85", "CKADC03", "賀癌寧凍晶注射劑", "Trastuzumab Emtansine"),
+    ("WX86", "CIMFI", "抑癌寧注射劑", "Durvalumab"),
+    ("WX87", "CDARZ02", "兆科注射劑", "Daratumumab"),
+    ("WX88", "CHERC03", "賀癌平皮下注射劑", "Trastuzumab"),
+    ("WX90", "CVECT01", "維必施濃縮注射液", "Panitumumab"),
+    ("WX91", "CKYPR02", "凱博斯凍晶注射劑", "Carfilzomib"),
+    ("WX92", "CYERV01", "益伏注射劑", "Ipilimumab"),
+    ("WX93", "CADRIA01", "艾黴素注射液", "Doxorubicin HCl"),
+    ("WX94", "CEPIC02", "益彼欣注射液", "Epirubicin HCl"),
+    ("WX95", "CZAVE01", "艾達黴素靜脈注射劑", "Idarubicin HCl"),
+    ("WX96", "CTECE02", "癌自禦注射劑", "Atezolizumab"),
+    ("WX97", "CBUSU01", "補束剋注射劑", "Busulfan"),
+    ("WX98", "CEMPL01", "恩必喜凍晶注射劑", "Elotuzumab"),
+    ("X101", "COXAL01", "歐力普注射劑", "Oxaliplatin"),
+    ("X102", "CINNO01", "普癌汰乾粉靜脈注射劑", "Bendamustine Hydroch"),
+    ("X103", "CVIDA01", "委丹扎注射劑", "Azacitidine"),
+    ("X104", "CMITO03", "密多邁杏凍晶注射劑", "Mitomycin C"),
+    ("X105", "CKEMO05", "爾定康靜脈注射液", "Carboplatin"),
+    # --- 第三張圖 ---
+    ("X106", "CHALA01", "賀樂維注射液", "Eribulin Mesylate"),
+    ("X201", "CIRIN01", "益立諾靜脈輸注液", "Irinotecan Hydrochloride Trihydrate"),
+    ("X202", "CENDO01", "癌得星注射劑", "Cyclophosphamide"),
+    ("X203", "CVELC01", "萬科靜脈凍晶注射劑", "Bortezomib"),
+    ("X204", "CCYTO01", "賽德薩注射劑", "Cytarabine"),
+    ("X205", "CKEMO03", "克莫抗癌注射劑", "Cisplatin"),
+    ("X206", "CFLUD01", "福達樂靜脈凍晶注射劑", "Fludarabine Phosphate"),
+    ("X301", "CABRA", "亞伯杉注射劑", "Paclitaxel"),
+    ("X302", "CPHYX02", "輝克癒蘇注射劑", "Paclitaxel"),
+    ("X303", "CKEMO04", "爾定康靜脈注射液", "Carboplatin"),
+    ("X304", "CEBER01", "益伯偉每索特靜脈注射液", "Methotrexate"),
+    ("X306", "CHOLO01", "好克癌注射劑", "Ifosfamide"),
+    ("X307", "C5FUI01", "好復注射劑", "Fluorouracil"),
+    ("X308", "CNOLB03", "活克癌注射液", "Docetaxel"),
+    ("X401", "CALIM01", "愛寧達注射劑", "Pemetrexed Disodium Heptahydrate"),
+    ("X402", "CALIM02", "愛寧達注射劑", "Pemetrexed Disodium Heptahydrate"),
+    ("X403", "CMELP01", "MELPHATHER 50", "Melphalan"),
+    ("X404", "CFYTO01", "癌妥滅靜脈注射液", "Etoposide"),
+    ("X405", "CDACO01", "達珂凍晶注射劑", "Decitabine"),
+    ("X408", "CNOLB01", "活克癌注射液", "Docetaxel"),
+    ("X409", "CPHYX01", "輝克癒蘇注射劑", "Paclitaxel"),
+    ("X801", "CINTA01", "癌克平注射液", "Paclitaxel"),
+    ("X803", "CTOPO01", "拓普康注射劑", "Topotecan hydrochloride"),
+    ("X804", "CASAD01", "伸定注射劑", "Arsenic Trioxide"),
+]
 
 # ==========================================
 # 角色 A：調配藥師資料庫
@@ -413,7 +524,10 @@ items_data_page4 = [
         "感染性垃圾袋-紅、特大(86*87，25個/折=1.14KG)",
     ),
     (
-        "盤點撥補ZZ", "醫材庫存品", "VB401304113", "感染性垃圾袋-紅、特小(40*49，50個/折=0.424KG)"
+        "盤點撥補ZZ",
+        "醫材庫存品",
+        "VB401304113",
+        "感染性垃圾袋-紅、特小(40*49，50個/折=0.424KG)",
     ),
     ("盤點撥補ZZ", "醫材庫存品", "VE9A29A1155", "基因毒性廢棄物標示貼紙(小)"),
 ]
@@ -770,6 +884,65 @@ elif page == "📦 醫療物資請領清單":
         key="copy_reason_text",
     )
 
+# ==========================================
+# 新增功能單元：化療藥品調撥領用
+# ==========================================
+elif page == "💊 化療藥品調撥領用":
+  st.title("💊 化療藥品調撥領用申請")
+  st.markdown("請勾選需要申請調撥的藥品（選項顯示格式為：**儲位 + 料號**）：")
+
+  search_query = st.text_input(
+      "🔍 快速搜尋（可輸入儲位、料號、中文名稱或學名）：",
+      placeholder="例如：WX03 或 CPEXE01 或 派癌休...",
+  )
+
+  st.divider()
+
+  selected_chemo_items = []
+  cols = st.columns(3)
+
+  display_index = 0
+  for i, (loc, code, cn_name, generic_name) in enumerate(chemo_transfer_items):
+    full_search_str = f"{loc} {code} {cn_name} {generic_name}".lower()
+    if search_query and search_query.lower() not in full_search_str:
+      continue
+
+    loc_str = loc.strip() if loc.strip() else "無儲位"
+    checkbox_label = f"{loc_str} {code}"
+
+    with cols[display_index % 3]:
+      if st.checkbox(checkbox_label, key=f"chemo_trans_chk_{i}"):
+        selected_chemo_items.append({
+            "儲位": loc_str,
+            "料號": code,
+            "中文名稱": cn_name,
+            "學名": generic_name,
+        })
+    display_index += 1
+
+  st.markdown("---")
+  st.subheader("📋 已勾選藥品完整資訊")
+
+  if selected_chemo_items:
+    # 1. 顯示所有點選的完整資訊表格
+    df_chemo_selected = pd.DataFrame(selected_chemo_items)
+    st.dataframe(df_chemo_selected, use_container_width=True, hide_index=True)
+
+    # 2. 產生申請文字
+    # 格式：因化療作業原因所需 ，申請調撥領用 + 中文名稱 + 學名 + 空白 + vial
+    item_strings = [
+        f"{item['中文名稱']}{item['學名']} vial"
+        for item in selected_chemo_items
+    ]
+    generated_reason_text = (
+        f"因化療作業原因所需 ，申請調撥領用 {'、'.join(item_strings)}"
+    )
+
+    st.subheader("📝 自動產生申請原因文字（點擊右上角可一鍵複製）")
+    st.code(generated_reason_text, language=None)
+  else:
+    st.info("👆 請在上方勾選需要調撥領用的藥品項目。")
+
 # 5. 多團隊照會清單
 elif page == "📑 多團隊照會清單":
   st.title("📋 多團隊照會清單產生器")
@@ -882,7 +1055,6 @@ elif page == "📑 多團隊照會清單":
       "📂 請選擇需要的照會範本：", list(consult_templates.keys())
   )
 
-  # 3. 網頁上的輸入與貼上欄位
   st.subheader("📝 資料填寫與貼上區")
   st.markdown("請依照各欄位提示的操作路徑，將對應資料貼至下方：")
 
@@ -928,7 +1100,6 @@ elif page == "📑 多團隊照會清單":
 
   st.divider()
 
-  # 橫向資料表
   df_consult = pd.DataFrame({
       "病歷號後三碼": [suffix_str],
       "選定範本項目": [selected_template_key],
@@ -950,10 +1121,8 @@ elif page == "📑 多團隊照會清單":
       ],
   })
 
-  # 預覽表格外觀
   st.dataframe(df_consult, use_container_width=True, hide_index=True)
 
-  # --- A. 產生 Excel 下載 ---
   excel_output = BytesIO()
   with pd.ExcelWriter(excel_output, engine="openpyxl") as writer:
     df_consult.to_excel(writer, index=False, sheet_name="多團隊照會清單")
@@ -967,7 +1136,6 @@ elif page == "📑 多團隊照會清單":
       type="primary",
   )
 
-  # --- B. 產生 Word 下載 ---
   if HAS_DOCX:
     doc = Document()
     doc.add_heading(f"多團隊照會清單 (病歷號末三碼: {suffix_str})", level=1)
