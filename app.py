@@ -1814,10 +1814,32 @@ elif page == "📑 多團隊照會清單":
       type="primary",
   )
 
+  include_ai_prompt_in_docx = st.checkbox(
+      "🤖 在匯出的 Word (.docx) 最前方自動寫入 AI 任務指令（上傳 NotebookLM 免重打說明）",
+      value=True,
+  )
+
   if HAS_DOCX:
     doc = Document()
     doc.add_heading(f"多團隊照會清單 (病歷號末三碼: {suffix_str})", level=1)
     doc.add_paragraph(f"選定範本項目: {selected_template_key}")
+
+    if include_ai_prompt_in_docx:
+      doc.add_heading("【AI 執行指令 — 讀取本檔後請直接依此任務產出】", level=2)
+      ai_instruction_text = (
+          "請擔任臨床藥事照會撰寫助手，依據本文件中的「1. 範本」作為寫作風格、"
+          "段落節奏與呈現邏輯的模仿對象，並使用下方「2～5」的新病人資料撰寫「本次照會內容草稿」。\n\n"
+          "【資料使用與對應原則】\n"
+          "• 1. 範本：僅供模仿語氣、結構與不良反應／臨床處置的敘述方式，嚴禁將範本中的舊病人診斷、舊日期、舊數值或舊處置誤植為新病人資料。\n"
+          "• 2. 歷次看診之主觀與客觀描述：作為病人病程背景、主訴與客觀評估依據。\n"
+          "• 3. 該次化療藥物清單：作為化療／抗癌療程與用藥時間線依據。\n"
+          "• 4. 該次血液或檢驗相關報告：作為血球或相關檢驗數值佐證（請核對檢驗日期與數值單位）。\n"
+          "• 5. 該區間住院用藥：作為支持性治療、症狀處置或併用藥物參考（多天區間若有重複重疊紀錄，請協助彙整去重或依時間脈絡呈現）。\n\n"
+          "【嚴格限制與輸出格式】\n"
+          "• 所有事實、日期、藥名、劑量、檢驗值與處置皆須嚴格忠於本檔提供之內容，不得自行推測或虛構；若某項資訊空白或不足，請以「[待補]」標示。\n"
+          "• 請先輸出「本次照會內容草稿」，若有缺漏或需留意之處，再於文末以簡短條列補充。"
+      )
+      doc.add_paragraph(ai_instruction_text)
 
     doc.add_heading("1. 我是範本我是範本", level=2)
     doc.add_paragraph(edited_template if edited_template else "（無內容）")
