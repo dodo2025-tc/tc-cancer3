@@ -1693,7 +1693,7 @@ elif page == "📑 多團隊照會清單":
   st.divider()
 
   chart_no_suffix = st.text_input(
-      "🔑 請輸入病歷號【後三碼】：", max_chars=3, placeholder="例如：123"
+      "🔑 請輸入病歷號【後三碼】：", max_chars=3, placeholder="例如：123", key="consult_chart_no"
   )
 
   consult_templates = {
@@ -1810,6 +1810,7 @@ elif page == "📑 多團隊照會清單":
       ),
       placeholder="在此處貼上主觀與客觀描述...",
       height=100,
+      key="consult_subjective",
   )
   input_chemo_drug = st.text_area(
       (
@@ -1818,6 +1819,7 @@ elif page == "📑 多團隊照會清單":
       ),
       placeholder="在此處貼上化療藥物清單...",
       height=100,
+      key="consult_chemo_drug",
   )
   input_lab_report = st.text_area(
       (
@@ -1826,11 +1828,13 @@ elif page == "📑 多團隊照會清單":
       ),
       placeholder="在此處貼上檢驗報告...",
       height=100,
+      key="consult_lab_report",
   )
   input_inpatient_med = st.text_area(
       "5. 請貼上該區間住院用藥 (我是此次照會對象)(用藥有重複重疊是因為區間多天使用)",
       placeholder="在此處貼上住院用藥...",
       height=100,
+      key="consult_inpatient_med",
   )
 
   suffix_str = chart_no_suffix if chart_no_suffix else "未填"
@@ -1950,6 +1954,15 @@ elif page == "📑 多團隊照會清單":
     st.info(
         "💡 提示：若需下載 Word 檔，請在 requirements.txt 中新增 python-docx"
     )
+
+  def reset_consult_form():
+    st.session_state["consult_chart_no"] = ""
+    st.session_state["consult_subjective"] = ""
+    st.session_state["consult_chemo_drug"] = ""
+    st.session_state["consult_lab_report"] = ""
+    st.session_state["consult_inpatient_med"] = ""
+
+  st.button("🔄 一鍵重置", on_click=reset_consult_form, key="btn_reset_consult")
 
   st.divider()
   st.subheader("📋 NotebookLM 提示詞（上傳檔案後直接貼上送出）")
