@@ -1888,3 +1888,8 @@ elif page == "📑 多團隊照會清單":
     st.info(
         "💡 提示：若需下載 Word 檔，請在 requirements.txt 中新增 python-docx"
     )
+
+  st.divider()
+  st.subheader("📋 一鍵複製 NotebookLM 提示詞（上傳檔案後直接貼上送出）")
+  st.caption("點擊下方文字框右上角的複製圖示，即可一鍵複製整段文字：")
+  st.code("請以範本的語氣和口吻 去編寫此次ADR照會 套用我給的資料", language=None)
