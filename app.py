@@ -37,6 +37,65 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+import html as _html
+import streamlit.components.v1 as _components
+
+def render_left_copy_box(text: str, key_prefix: str = "copy"):
+  escaped_js = (
+      text.replace("\\", "\\\\")
+      .replace("`", "\\`")
+      .replace("${", "\\${")
+  )
+  escaped_html = _html.escape(text)
+  btn_id = f"btn_{key_prefix}"
+  msg_id = f"msg_{key_prefix}"
+  html_code = f"""
+  <div style="display:flex; align-items:flex-start; gap:10px; justify-content:flex-start; width:100%; margin:6px 0 12px 0;">
+    <button id="{btn_id}" type="button" onclick="copyText_{key_prefix}()"
+      style="flex-shrink:0; background:#f0f2f6; color:#262730; border:1px solid #d6dae0;
+             border-radius:6px; padding:6px 12px; font-size:0.88rem; font-weight:600;
+             cursor:pointer; white-space:nowrap;">
+      📋 複製
+    </button>
+    <div style="background:#f8f9fb; border:1px solid #e2e6ec; border-radius:6px;
+                padding:8px 12px; color:#1f2937; font-size:0.9rem; line-height:1.5;
+                white-space:pre-wrap; word-break:break-word; text-align:left; flex:1;">{escaped_html}</div>
+  </div>
+  <div id="{msg_id}" style="font-size:0.8rem; color:#16a34a; margin-top:-6px; margin-bottom:8px; min-height:18px; text-align:left;"></div>
+  <script>
+  function copyText_{key_prefix}() {{
+    const txt = `{escaped_js}`;
+    const msg = document.getElementById("{msg_id}");
+    if (navigator.clipboard && window.isSecureContext) {{
+      navigator.clipboard.writeText(txt).then(() => {{
+        msg.innerText = "✓ 已複製到剪貼簿";
+        setTimeout(() => {{ msg.innerText = ""; }}, 2000);
+      }}).catch(() => fallbackCopy_{key_prefix}(txt, msg));
+    }} else {{
+      fallbackCopy_{key_prefix}(txt, msg);
+    }}
+  }}
+  function fallbackCopy_{key_prefix}(txt, msg) {{
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {{
+      document.execCommand("copy");
+      msg.innerText = "✓ 已複製到剪貼簿";
+      setTimeout(() => {{ msg.innerText = ""; }}, 2000);
+    }} catch (e) {{
+      msg.innerText = "請手動選取文字複製";
+    }}
+    document.body.removeChild(ta);
+  }}
+  </script>
+  """
+  _components.html(html_code, height=95)
+
+
 # ==========================================
 # 定義側邊欄導覽
 # ==========================================
@@ -1558,13 +1617,7 @@ elif page == "📦 醫療物資請領清單":
 
   with tab7:
     st.subheader("📋 常用申請原因 / 複製區")
-    st.markdown("點擊下方文字框右上角的 **複製圖示**，即可一鍵複製整段文字貼至系統：")
-    st.code("因化療作業原因所需 ，申請調撥領用", language=None)
-    st.text_input(
-        "或直接全選下方文字複製：",
-        value="因化療作業原因所需 ，申請調撥領用",
-        key="copy_reason_text",
-    )
+    render_left_copy_box("因化療作業原因所需 ，申請調撥領用", key_prefix="p_reason")
 
 # ==========================================
 # 新增功能單元：化療藥緊急請領
@@ -1597,7 +1650,16 @@ elif page == "💊 化療藥緊急請領":
       "📌 **操作步驟流程說明：**\n\n"
       "庫存類表單 ➔ 調撥領用申請 ➔ 中分類西藥 ➔ 發料庫441 ➔ 請領庫541 ➔ 分機4035 ➔ 新增"
   )
-  st.subheader("📋 已勾選藥品清單")
+
+  def reset_chemo_selection():
+    for idx in range(len(chemo_transfer_items)):
+      st.session_state[f"chemo_trans_chk_{idx}"] = False
+
+  col_title, col_reset = st.columns([3, 1])
+  with col_title:
+    st.subheader("📋 已勾選藥品清單")
+  with col_reset:
+    st.button("🔄 一鍵重製", on_click=reset_chemo_selection, use_container_width=True)
 
   if selected_chemo_items:
     # 1. 顯示勾選完的清單：僅顯示 [料號, 英文名稱, 規格]，不含儲位
@@ -1616,8 +1678,8 @@ elif page == "💊 化療藥緊急請領":
         f"因化療作業原因所需 ，申請調撥領用 {'、'.join(item_strings)}"
     )
 
-    st.subheader("📝 自動產生申請原因文字（點擊右上角可一鍵複製）")
-    st.code(generated_reason_text, language=None)
+    st.subheader("📝 自動產生申請原因文字")
+    render_left_copy_box(generated_reason_text, key_prefix="chemo_reason")
   else:
     st.info("👆 請在上方勾選需要調撥領用的藥品項目。")
 
@@ -1890,6 +1952,5 @@ elif page == "📑 多團隊照會清單":
     )
 
   st.divider()
-  st.subheader("📋 一鍵複製 NotebookLM 提示詞（上傳檔案後直接貼上送出）")
-  st.caption("點擊下方文字框右上角的複製圖示，即可一鍵複製整段文字：")
-  st.code("請以範本的語氣和口吻 去編寫此次ADR照會 套用我給的資料", language=None)
+  st.subheader("📋 NotebookLM 提示詞（上傳檔案後直接貼上送出）")
+  render_left_copy_box("請以範本的語氣和口吻 去編寫此次ADR照會 套用我給的資料", key_prefix="adr_prompt")
