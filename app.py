@@ -454,10 +454,9 @@ elif page == "📌 平日審核藥師工作事項":
     st.checkbox("2. 保養卡*2 (生物操作櫃*2、洗眼機、自動藥液分裝機)", key="chk_m_p_2")
     st.checkbox("3. 冰箱溫度異常警鳴測試表", key="chk_m_p_3")
     st.checkbox("4. 安全衛生自動檢查表", key="chk_m_p_4")
-    st.checkbox("5. 交班本", key="chk_m_p_5")
-    st.checkbox("6. 盤點表、盤點報告、大德捐 (最晚最後一週週五交出)", key="chk_m_p_6")
-    st.checkbox("7. PCA 報廢單 (to 雅蓁)", key="chk_m_p_7")
-    st.checkbox("8. (品質促進監測指標)落菌試驗結果", key="chk_m_p_8")
+    st.checkbox("5. 盤點表、盤點報告、大德捐 (最晚最後一週週五交出)", key="chk_m_p_6")
+    st.checkbox("6. PCA 報廢單 (to 雅蓁)", key="chk_m_p_7")
+    st.checkbox("7. (品質促進監測指標)落菌試驗結果", key="chk_m_p_8")
     st.markdown(
         '<div class="custom-bold-caption">↳ 步驟說明：<br>1. 打開 NOTES<br>2. 入口處<br>3.'
         " 承辦單位選：檢驗科<br>4. 點選「台中醫材滅菌抽檢結果」<br>5. 點兩下打開<br>6."
