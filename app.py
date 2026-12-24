@@ -413,7 +413,7 @@ elif page == "📌 平日審核藥師工作事項":
   with st.expander("📅 每月完成事項 (電子檔 - 3號前交宛怡)"):
     st.checkbox("115年化療處方near miss.xls", key="chk_m_e_1")
     st.markdown(
-        '<div class="custom-bold-caption">↳ 放在每月所需，家榮檔案夾也有副本</div>',
+        '<div class="custom-bold-caption">↳ 放在每月所需的資料夾:化療處方Near Miss</div>',
         unsafe_allow_html=True,
     )
 
@@ -429,7 +429,7 @@ elif page == "📌 平日審核藥師工作事項":
 
     st.checkbox("115年第四季(10-12)化療室統計資料.pdf", key="chk_m_e_5")
     st.markdown(
-        '<div class="custom-bold-caption">↳ 家榮的檔案夾有可以編輯的部分</div>',
+        '<div class="custom-bold-caption">↳ 每月所需=>癌症中心=></div>',
         unsafe_allow_html=True,
     )
 
