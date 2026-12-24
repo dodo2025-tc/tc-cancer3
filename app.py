@@ -435,7 +435,7 @@ elif page == "📌 平日審核藥師工作事項":
 
     st.checkbox('1150901-1150931業務量.xls "當月"業務量', key="chk_m_e_3")
     st.markdown(
-        '<div class="custom-bold-caption">↳ 最後一日用系統路徑：報表 ➔'
+        '<div class="custom-bold-caption">↳ 每月所需=>工作量=>最後一日用系統路徑：報表 ➔'
         " 化療業務量 ➔ 設定日期 1-30 或 31 撈出</div>",
         unsafe_allow_html=True,
     )
