@@ -475,6 +475,11 @@ elif page == "📌 平日審核藥師工作事項":
     st.checkbox("2. 保養卡*2 (生物操作櫃*2、洗眼機、自動藥液分裝機)", key="chk_m_p_2")
     st.checkbox("3. 冰箱溫度異常警鳴測試表", key="chk_m_p_3")
     st.checkbox("4. 安全衛生自動檢查表", key="chk_m_p_4")
+    st.checkbox("4之A. 消防應變箱查檢表", key="chk_m_p_4a")
+    st.markdown(
+        '<div class="custom-bold-caption">↳ 操作流程：在UD車旁 放大點滴的右上方</div>',
+        unsafe_allow_html=True,
+    )
     st.checkbox("5. 盤點表、盤點報告、大德捐 (最晚最後一週週五交出)", key="chk_m_p_6")
     st.checkbox("6. PCA 報廢單 (to 雅蓁)", key="chk_m_p_7")
     st.checkbox("7. (品質促進監測指標)落菌試驗結果", key="chk_m_p_8")
