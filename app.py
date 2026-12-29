@@ -1,7 +1,9 @@
 from datetime import datetime
+import html as _html
 from io import BytesIO
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as _components
 
 # ==========================================
 # 網頁基本設定
@@ -17,20 +19,39 @@ st.markdown(
     .stProgress > div > div > div > div {
         background-color: #4CAF50;
     }
-    .custom-bold-caption {
-        font-weight: bold;
-        color: #000000;
-        font-size: 0.95rem;
-        margin-top: -5px;
-        margin-bottom: 10px;
+    /* 主項目（勾選列）放大、加粗、拉開間距 */
+    div[data-testid="stCheckbox"] {
+        margin-top: 10px;
+        margin-bottom: 2px;
+    }
+    div[data-testid="stCheckbox"] label p {
+        font-size: 1.12rem !important;
+        font-weight: 700 !important;
+        color: #111827 !important;
+        line-height: 1.45 !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    /* 後面的箭頭流程／說明降權、縮排與左邊框 */
+    .custom-bold-caption,
+    div[data-testid="stCaptionContainer"] {
+        font-weight: 500 !important;
+        color: #4b5563 !important;
+        font-size: 0.86rem !important;
+        line-height: 1.55 !important;
+        margin-left: 1.45rem !important;
+        padding-left: 0.65rem !important;
+        border-left: 2px solid #cbd5e1 !important;
+        margin-top: 2px !important;
+        margin-bottom: 10px !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-import html as _html
-import streamlit.components.v1 as _components
 
 def render_left_copy_box(text: str, key_prefix: str = "copy"):
   escaped_js = (
@@ -495,7 +516,7 @@ elif page == "⚡ 週六單人流程核心":
   checked_sat_count = 0
 
   for i, step in enumerate(sat_steps):
-    if st.checkbox(step, key=f"perfect_sat_step_{i} "):
+    if st.checkbox(step, key=f"perfect_sat_step_{i}"):
       checked_sat_count += 1
 
   st.write("---")
