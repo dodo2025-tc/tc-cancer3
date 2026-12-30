@@ -395,36 +395,44 @@ elif page == "📌 平日審核藥師工作事項":
 
   with st.expander("☀️ 每日完成事項", expanded=True):
     st.checkbox("0. 星期一早上裝新的漏液體管子並漏液3次、1次100cc")
-    st.caption(
-        "Baxa轉接管組一個箱子、T型延長管與輸液管轉接頭在同一箱子，門外靠牆右側上方，裝好後須包parafilm"
+    st.markdown(
+        '<div class="custom-bold-caption">↳ Baxa轉接管組一個箱子、T型延長管與輸液管轉接頭在同一箱子，門外靠牆右側上方，裝好後須包parafilm</div>',
+        unsafe_allow_html=True,
     )
     st.checkbox("1. 關閉牆上UV燈(非生物操作台的室外一盞、室內一盞)")
     st.checkbox("2.打開審核電腦和刷藥物電腦、打開生物操作台兩台")
     st.checkbox("3.對磅秤按下break 看到ready字樣按下Print，審核藥師早上開台時，調配室的磅秤也要記得按Print")
     st.checkbox("4.打開his 登入打開發藥 多開一個給調配藥師")
     st.checkbox("5.審核藥物 ok後準備bag 漏液 備藥完丟pass box")
-    st.caption(
-        "↳標籤紙大小必須修剪，100cc剪四邊，250cc剪下一刀，門診有剪標籤要加蓋兩個藥師章"
+    st.markdown(
+        '<div class="custom-bold-caption">↳ 標籤紙大小必須修剪，100cc剪四邊，250cc剪下一刀，門診有剪標籤要加蓋兩個藥師章</div>',
+        unsafe_allow_html=True,
     )
-    st.caption(":red[避光]、:red[冷藏]、:red[不可使用過濾器] 需紅筆圈選")
+    st.markdown(
+        '<div class="custom-bold-caption">↳ <span style="color:#dc2626; font-weight:700;">避光、冷藏、不可使用過濾器</span> 需紅筆圈選</div>',
+        unsafe_allow_html=True,
+    )
     st.checkbox("6. 登記壓差(審核藥師)", key="chk_d_1")
     st.checkbox(
         "a. 統計每日病人數於月曆 (含療程數量及當日標籤列印人數確認)", key="chk_d_2"
     )
-    st.caption(
-        "(0+0)門診 第一個登記的是紅字療程ex:Vidaza，必須前一天就登記在日曆(，第二個0是當日配門診"
+    st.markdown(
+        '<div class="custom-bold-caption">↳ (0+0)門診 第一個登記的是紅字療程ex:Vidaza，必須前一天就登記在日曆(，第二個0是當日配門診</div>',
+        unsafe_allow_html=True,
     )
-    st.caption(
-        "(0+0+0)住院 第一個登記的是紅字療程EX:Vidaza(短效期無法先給)的必須前一日就登記在日曆，第二個0也是紅字療程會先給的不用登靠查詢(查系統隔日調配紀錄)，第三個0是當日的住院"
+    st.markdown(
+        '<div class="custom-bold-caption">↳ (0+0+0)住院 第一個登記的是紅字療程EX:Vidaza(短效期無法先給)的必須前一日就登記在日曆，第二個0也是紅字療程會先給的不用登靠查詢(查系統隔日調配紀錄)，第三個0是當日的住院</div>',
+        unsafe_allow_html=True,
     )
     st.checkbox("b. 統計各時段處方量、登記於 Excel", key="chk_d_3")
-    st.caption("↳ 步驟打開桌面捷徑115年化療各時段處方量統計")
+    st.markdown(
+        '<div class="custom-bold-caption">↳ 步驟打開桌面捷徑115年化療各時段處方量統計</div>',
+        unsafe_allow_html=True,
+    )
     st.checkbox("c. 匯出當日工作量 Excel (另存新檔)", key="chk_d_4")
-    st.caption(
-        "↳"
-        " 步驟"
-        " HIS系統=>藥局管理=>共用服務=>報表=>化療業務量=>點選xls=>輸出"
-        " Excel 並另存於=>每月所需=>工作量=>115年=>當月"
+    st.markdown(
+        '<div class="custom-bold-caption">↳ 步驟 HIS系統=>藥局管理=>共用服務=>報表=>化療業務量=>點選xls=>輸出 Excel 並另存於=>每月所需=>工作量=>115年=>當月</div>',
+        unsafe_allow_html=True,
     )
     st.checkbox("d. 補充點滴", key="chk_d_5")
     st.checkbox("e. 倒垃圾", key="chk_d_6")
