@@ -32,16 +32,16 @@ st.markdown(
         word-break: break-word;
         overflow-wrap: anywhere;
     }
-    /* 後面的箭頭流程／說明降權、縮排與左邊框 */
+    /* 後面的箭頭流程／操作步驟：亮綠色、縮排與左邊框 */
     .custom-bold-caption,
     div[data-testid="stCaptionContainer"] {
-        font-weight: 500 !important;
-        color: #4b5563 !important;
-        font-size: 0.86rem !important;
+        font-weight: 600 !important;
+        color: #16a34a !important;
+        font-size: 0.88rem !important;
         line-height: 1.55 !important;
         margin-left: 1.45rem !important;
         padding-left: 0.65rem !important;
-        border-left: 2px solid #cbd5e1 !important;
+        border-left: 2px solid #22c55e !important;
         margin-top: 2px !important;
         margin-bottom: 10px !important;
         word-break: break-word;
