@@ -489,7 +489,7 @@ elif page == "📌 平日審核藥師工作事項":
         unsafe_allow_html=True,
     )
     st.checkbox("5. 盤點表、盤點報告、大德捐 (最晚最後一週週五交出)", key="chk_m_p_6")
-    st.checkbox("6. PCA 報廢單 (to 雅蓁)", key="chk_m_p_7")
+    st.checkbox("6. PCA 報廢單 (to 雅蓁主任辦公室，入門右手桌上)", key="chk_m_p_7")
     st.checkbox("7. (品質促進監測指標)落菌試驗結果", key="chk_m_p_8")
     st.markdown(
         '<div class="custom-bold-caption">↳ 步驟說明：<br>1. 打開 NOTES<br>2. 入口處<br>3.'
