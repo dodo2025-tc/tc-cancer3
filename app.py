@@ -89,7 +89,7 @@ def render_left_copy_box(text: str, key_prefix: str = "copy"):
 
 
 # ==========================================
-# 定義側邊欄導覽
+# 定義側邊欄導覽 (只保留前三個功能)
 # ==========================================
 with st.sidebar:
   st.title("⚙️ 功能選單")
@@ -100,7 +100,6 @@ with st.sidebar:
           "📌 平日審核藥師工作事項",
           "⚡ 週六單人流程核心",
           "📋 SOP 作業流程查檢",
-          "🗂️ 其他",
       ],
   )
 
@@ -505,37 +504,3 @@ elif page == "⚡ 週六單人流程核心":
 
   if sat_progress == 100:
     st.success("🎉 週六單人流程核心步驟已全部核對完成！")
-
-elif page == "🗂️ 其他":
-  st.title("🗂️ 其他 - 奶瓶（攜帶式化療輸液器）操作 Checklist")
-  st.info(
-      "**規格與注意事項：**\n\n"
-      "• **46hr** ⇒ 5 ml/hr（咖啡頭） 230 ml\n"
-      "• **24hr** ⇒ 10 ml/hr（紫色頭） 240 ml\n"
-      "• **用 1 個就請 1 個**\n"
-      "• **標籤貼紙如 Sample**"
-  )
-  st.divider()
-
-  milk_steps = [
-      "Step 1. N/S 先將管線確認為全都是 N/S，且泡泡盡量排除。",
-      "Step 2. 接頭處管線分開，奶瓶蓋子打開，消毒後旋上直立放好。",
-      "Step 3. 輸入 N/S 體積（建議分次，每次 ≤ 100 ml）。",
-      "Step 4. 分開管線及奶瓶接口，蓋回蓋子。",
-      "Step 5. 旋開細管的藍蓋子，看著 N/S 一路跑到此開口，冒出一點點即可蓋回藍蓋子。",
-      "Step 6. 秤重，選擇奶瓶使用。",
-      "Step 7. 記得將透明夾鏈袋附上。",
-  ]
-
-  checked_milk_count = 0
-
-  for i, step in enumerate(milk_steps):
-    if st.checkbox(step, key=f"milk_bottle_step_{i}"):
-      checked_milk_count += 1
-
-  st.write("---")
-  milk_progress = int((checked_milk_count / len(milk_steps)) * 100)
-  st.progress(milk_progress, text=f"操作查檢進度: {milk_progress}%")
-
-  if milk_progress == 100:
-    st.success("🎉 奶瓶操作步驟已全部核對完成！")
