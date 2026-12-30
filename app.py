@@ -1,9 +1,7 @@
 from datetime import datetime
-import html as _html
 from io import BytesIO
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as _components
 
 # ==========================================
 # 網頁基本設定
@@ -19,39 +17,20 @@ st.markdown(
     .stProgress > div > div > div > div {
         background-color: #4CAF50;
     }
-    /* 主項目（勾選列）放大、加粗、拉開間距 */
-    div[data-testid="stCheckbox"] {
-        margin-top: 10px;
-        margin-bottom: 2px;
-    }
-    div[data-testid="stCheckbox"] label p {
-        font-size: 1.12rem !important;
-        font-weight: 700 !important;
-        color: #111827 !important;
-        line-height: 1.45 !important;
-        word-break: break-word;
-        overflow-wrap: anywhere;
-    }
-    /* 後面的箭頭流程／說明降權、縮排與左邊框 */
-    .custom-bold-caption,
-    div[data-testid="stCaptionContainer"] {
-        font-weight: 500 !important;
-        color: #4b5563 !important;
-        font-size: 0.86rem !important;
-        line-height: 1.55 !important;
-        margin-left: 1.45rem !important;
-        padding-left: 0.65rem !important;
-        border-left: 2px solid #cbd5e1 !important;
-        margin-top: 2px !important;
-        margin-bottom: 10px !important;
-        word-break: break-word;
-        overflow-wrap: anywhere;
+    .custom-bold-caption {
+        font-weight: bold;
+        color: #000000;
+        font-size: 0.95rem;
+        margin-top: -5px;
+        margin-bottom: 10px;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
+import html as _html
+import streamlit.components.v1 as _components
 
 def render_left_copy_box(text: str, key_prefix: str = "copy"):
   escaped_js = (
@@ -110,7 +89,7 @@ def render_left_copy_box(text: str, key_prefix: str = "copy"):
 
 
 # ==========================================
-# 定義側邊欄導覽 (只保留前三個功能)
+# 定義側邊欄導覽
 # ==========================================
 with st.sidebar:
   st.title("⚙️ 功能選單")
@@ -121,6 +100,7 @@ with st.sidebar:
           "📌 平日審核藥師工作事項",
           "⚡ 週六單人流程核心",
           "📋 SOP 作業流程查檢",
+          "🗂️ 其他",
       ],
   )
 
@@ -475,11 +455,6 @@ elif page == "📌 平日審核藥師工作事項":
     st.checkbox("2. 保養卡*2 (生物操作櫃*2、洗眼機、自動藥液分裝機)", key="chk_m_p_2")
     st.checkbox("3. 冰箱溫度異常警鳴測試表", key="chk_m_p_3")
     st.checkbox("4. 安全衛生自動檢查表", key="chk_m_p_4")
-    st.checkbox("4之A. 消防應變箱查檢表", key="chk_m_p_4a")
-    st.markdown(
-        '<div class="custom-bold-caption">↳ 操作流程：在UD車旁 放大點滴的右上方</div>',
-        unsafe_allow_html=True,
-    )
     st.checkbox("5. 盤點表、盤點報告、大德捐 (最晚最後一週週五交出)", key="chk_m_p_6")
     st.checkbox("6. PCA 報廢單 (to 雅蓁)", key="chk_m_p_7")
     st.checkbox("7. (品質促進監測指標)落菌試驗結果", key="chk_m_p_8")
@@ -521,7 +496,7 @@ elif page == "⚡ 週六單人流程核心":
   checked_sat_count = 0
 
   for i, step in enumerate(sat_steps):
-    if st.checkbox(step, key=f"perfect_sat_step_{i}"):
+    if st.checkbox(step, key=f"perfect_sat_step_{i} "):
       checked_sat_count += 1
 
   st.write("---")
@@ -530,3 +505,37 @@ elif page == "⚡ 週六單人流程核心":
 
   if sat_progress == 100:
     st.success("🎉 週六單人流程核心步驟已全部核對完成！")
+
+elif page == "🗂️ 其他":
+  st.title("🗂️ 其他 - 奶瓶（攜帶式化療輸液器）操作 Checklist")
+  st.info(
+      "**規格與注意事項：**\n\n"
+      "• **46hr** ⇒ 5 ml/hr（咖啡頭） 230 ml\n"
+      "• **24hr** ⇒ 10 ml/hr（紫色頭） 240 ml\n"
+      "• **用 1 個就請 1 個**\n"
+      "• **標籤貼紙如 Sample**"
+  )
+  st.divider()
+
+  milk_steps = [
+      "Step 1. N/S 先將管線確認為全都是 N/S，且泡泡盡量排除。",
+      "Step 2. 接頭處管線分開，奶瓶蓋子打開，消毒後旋上直立放好。",
+      "Step 3. 輸入 N/S 體積（建議分次，每次 ≤ 100 ml）。",
+      "Step 4. 分開管線及奶瓶接口，蓋回蓋子。",
+      "Step 5. 旋開細管的藍蓋子，看著 N/S 一路跑到此開口，冒出一點點即可蓋回藍蓋子。",
+      "Step 6. 秤重，選擇奶瓶使用。",
+      "Step 7. 記得將透明夾鏈袋附上。",
+  ]
+
+  checked_milk_count = 0
+
+  for i, step in enumerate(milk_steps):
+    if st.checkbox(step, key=f"milk_bottle_step_{i}"):
+      checked_milk_count += 1
+
+  st.write("---")
+  milk_progress = int((checked_milk_count / len(milk_steps)) * 100)
+  st.progress(milk_progress, text=f"操作查檢進度: {milk_progress}%")
+
+  if milk_progress == 100:
+    st.success("🎉 奶瓶操作步驟已全部核對完成！")
